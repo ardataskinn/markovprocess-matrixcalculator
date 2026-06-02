@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markov Chain Oluşturucu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Markov Chain Oluşturucu</h1>
+      <p>Geçiş matrisini doldur, zincirin geçerli olup olmadığını kontrol et ve istediğin adım sonrası olasılıkları hesapla.</p>
+    </header>
+
+    <section class="card">
+      <h2>Matris Ayarları</h2>
+      <div class="controls">
+        <label for="stateCount">Durum sayısı</label>
+        <input id="stateCount" type="number" min="2" max="8" value="3">
+        <button id="buildMatrixBtn">Matrisi Oluştur</button>
+      </div>
+      <div id="stateLabels" class="state-labels"></div>
+      <div id="matrixContainer" class="matrix"></div>
+    </section>
+
+    <section class="card">
+      <h2>Hesaplama</h2>
+      <div class="controls">
+        <label for="stepCount">Kaç adım sonrası?</label>
+        <input id="stepCount" type="number" min="1" value="3">
+      </div>
+      <div id="initialVectorContainer" class="vector-box"></div>
+      <button id="calculateBtn">Hesapla</button>
+      <div id="validationResult" class="result"></div>
+      <div id="analysisResult" class="result"></div>
+    </section>
+
+    <section class="card info-section">
+      <h2>Bilgi</h2>
+      <h3>Markov Process Nedir?</h3>
+      <p>Markov process, gelecekteki durumun yalnızca mevcut duruma bağlı olduğu rassal süreç ailesidir. Geçmiş adımların ayrıntısı doğrudan gerekli değildir.</p>
+      <h3>Markov Chain Nedir?</h3>
+      <p>Markov chain, ayrık zamanlı ve çoğunlukla sonlu durumlu Markov process türüdür. Geçişler bir olasılık matrisi ile tanımlanır.</p>
+      <h3>Farkları</h3>
+      <ul>
+        <li>Markov process daha genel kavramdır; sürekli zaman veya sürekli durum uzayı içerebilir.</li>
+        <li>Markov chain, bunun özel bir hali olarak ayrık adımlarda ilerler.</li>
+      </ul>
+      <h3>Temel Formüller</h3>
+      <p>Geçiş olasılık matrisi: <span class="formula">P = [p<sub>ij</sub>]</span>, burada <span class="formula">p<sub>ij</sub> = Pr(X<sub>t+1</sub> = j | X<sub>t</sub> = i)</span>.</p>
+      <p>Satır toplamı koşulu: <span class="formula">∑<sub>j</sub> p<sub>ij</sub> = 1</span>.</p>
+      <p>n adım sonrası geçiş matrisi: <span class="formula">P<sup>n</sup></span>.</p>
+      <p>Başlangıç dağılımı <span class="formula">v<sub>0</sub></span> ise n adım sonrası dağılım: <span class="formula">v<sub>n</sub> = v<sub>0</sub>P<sup>n</sup></span>.</p>
+      <p>Regular zincir için bir <span class="formula">k</span> değeri vardır ve <span class="formula">P<sup>k</sup></span> matrisindeki tüm elemanlar pozitiftir.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>GitHub: <a href="https://github.com/ardataskin" target="_blank" rel="noopener noreferrer">github.com/ardataskin</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

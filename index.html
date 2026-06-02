@@ -8,6 +8,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
   <main class="container">
@@ -51,11 +63,25 @@
         <li>Markov chain, bunun özel bir hali olarak ayrık adımlarda ilerler.</li>
       </ul>
       <h3>Temel Formüller</h3>
-      <p>Geçiş olasılık matrisi: <span class="formula">P = [p<sub>ij</sub>]</span>, burada <span class="formula">p<sub>ij</sub> = Pr(X<sub>t+1</sub> = j | X<sub>t</sub> = i)</span>.</p>
-      <p>Satır toplamı koşulu: <span class="formula">∑<sub>j</sub> p<sub>ij</sub> = 1</span>.</p>
-      <p>n adım sonrası geçiş matrisi: <span class="formula">P<sup>n</sup></span>.</p>
-      <p>Başlangıç dağılımı <span class="formula">v<sub>0</sub></span> ise n adım sonrası dağılım: <span class="formula">v<sub>n</sub> = v<sub>0</sub>P<sup>n</sup></span>.</p>
-      <p>Regular zincir için bir <span class="formula">k</span> değeri vardır ve <span class="formula">P<sup>k</sup></span> matrisindeki tüm elemanlar pozitiftir.</p>
+      <div class="formula-card">
+        <p>\[
+          P = [p_{ij}], \qquad
+          p_{ij} = \Pr(X_{t+1}=j \mid X_t=i)
+        \]</p>
+        <p>\[
+          \sum_{j=1}^{n} p_{ij} = 1,\quad p_{ij}\ge 0
+        \]</p>
+        <p>\[
+          P^{(n)} = P^n
+        \]</p>
+        <p>\[
+          \mathbf{v}_n = \mathbf{v}_0 P^n
+        \]</p>
+        <p>\[
+          \exists\, k\in \mathbb{N}:\; (P^k)_{ij} > 0 \;\forall i,j
+          \Rightarrow \text{zincir regular'dır}
+        \]</p>
+      </div>
     </section>
   </main>
 

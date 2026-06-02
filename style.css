@@ -5,7 +5,11 @@
 body {
   margin: 0;
   font-family: "Nunito", sans-serif;
-  background: linear-gradient(160deg, #f7f2ff, #eef7ff);
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255, 198, 224, 0.28), transparent 32%),
+    radial-gradient(circle at 90% 12%, rgba(187, 228, 255, 0.35), transparent 30%),
+    radial-gradient(circle at 72% 85%, rgba(214, 201, 255, 0.3), transparent 34%),
+    linear-gradient(160deg, #f8f4ff, #edf6ff 55%, #f6fbff);
   color: #3b3561;
   min-height: 100vh;
 }
@@ -18,26 +22,33 @@ body {
 
 .hero {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  padding: 14px 10px;
 }
 
 .hero h1 {
-  margin: 0 0 10px;
-  color: #5a4f87;
+  margin: 0 0 12px;
+  color: #4f4480;
+  letter-spacing: 0.2px;
+  text-shadow: 0 8px 24px rgba(112, 96, 170, 0.2);
 }
 
 .hero p {
   margin: 0;
   color: #6a6390;
+  font-size: 1.02rem;
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid #dfd7f7;
-  border-radius: 18px;
-  padding: 20px;
-  margin-bottom: 16px;
-  box-shadow: 0 10px 24px rgba(124, 112, 175, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(224, 214, 255, 0.8);
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow:
+    0 12px 30px rgba(124, 112, 175, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 h2 {
@@ -64,27 +75,37 @@ label {
 
 input[type="number"] {
   width: 100px;
-  border: 1px solid #ccc3eb;
-  border-radius: 10px;
+  border: 1px solid #c8bee9;
+  border-radius: 12px;
   padding: 8px;
   font-size: 15px;
   color: #443d6e;
-  background: #fcfaff;
+  background: #fefcff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: #9f8be0;
+  box-shadow: 0 0 0 4px rgba(159, 139, 224, 0.18);
 }
 
 button {
   border: 0;
-  border-radius: 12px;
-  padding: 10px 16px;
+  border-radius: 14px;
+  padding: 11px 17px;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   color: #fff;
-  background: linear-gradient(135deg, #8c80d9, #7cb6ee);
+  background: linear-gradient(135deg, #8d7ee2, #79b4ec);
+  box-shadow: 0 8px 20px rgba(116, 134, 216, 0.25);
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 button:hover {
-  filter: brightness(1.04);
+  filter: brightness(1.05);
+  transform: translateY(-1px);
 }
 
 .state-labels {
@@ -136,12 +157,12 @@ button:hover {
 
 .result {
   margin-top: 12px;
-  background: #f8f5ff;
-  border: 1px solid #ddd3f8;
-  border-radius: 12px;
-  padding: 12px;
+  background: rgba(248, 245, 255, 0.78);
+  border: 1px solid #dbd0f8;
+  border-radius: 14px;
+  padding: 13px;
   color: #4e4676;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .result:empty {
@@ -161,6 +182,21 @@ button:hover {
   color: #5a4fa0;
 }
 
+.formula-card {
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid #ded3fa;
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.formula-card p {
+  margin: 8px 0;
+}
+
+.formula-card .MathJax {
+  font-size: 1.02rem;
+}
+
 .info-section ul {
   margin-top: 0;
   padding-left: 20px;
@@ -168,7 +204,7 @@ button:hover {
 
 .footer {
   text-align: center;
-  padding: 10px 18px 26px;
+  padding: 12px 18px 28px;
   color: #655b95;
 }
 
@@ -189,5 +225,9 @@ button:hover {
 
   .card {
     padding: 16px;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
   }
 }
